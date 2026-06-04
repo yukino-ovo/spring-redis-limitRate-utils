@@ -5,6 +5,7 @@ import org.redisson.Redisson;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 
+import java.awt.desktop.ScreenSleepEvent;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.AbstractQueuedSynchronizer;
 import java.util.concurrent.locks.Condition;
@@ -37,6 +38,11 @@ public class MyAqsLock_fair implements Lock {
              }
              setExclusiveOwnerThread(null);
              setState(0);
+             try {
+                 Thread.sleep(1);
+             } catch (InterruptedException e) {
+                 throw new RuntimeException(e);
+             }
              return true;
          }
         @Override
